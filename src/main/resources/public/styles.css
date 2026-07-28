@@ -1,0 +1,312 @@
+:root {
+    --bg: #0f1226;
+    --bg-2: #171a34;
+    --board: #1e40af;
+    --board-edge: #1a338f;
+    --slot: #0c1024;
+    --human: #ef4444;
+    --human-glow: rgba(239, 68, 68, 0.55);
+    --ai: #facc15;
+    --ai-glow: rgba(250, 204, 21, 0.5);
+    --text: #e8ecff;
+    --muted: #97a0d0;
+    --accent: #38bdf8;
+    --win: #22c55e;
+    --radius: 16px;
+    --font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+        radial-gradient(1200px 600px at 50% -10%, #23285a 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, #0a0c1c 100%);
+    display: flex;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.app {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.masthead {
+    text-align: center;
+}
+
+.logo {
+    margin: 0;
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.logo span {
+    background: linear-gradient(90deg, var(--accent), var(--ai));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tagline {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: end;
+    justify-content: center;
+    background: var(--bg-2);
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1 1 120px;
+}
+
+.control label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+select {
+    appearance: none;
+    background: var(--slot);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.btn {
+    flex: 1 1 120px;
+    background: linear-gradient(135deg, var(--accent), #2563eb);
+    color: #06122b;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.status {
+    text-align: center;
+    margin: 0;
+    min-height: 1.4rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.status.win {
+    color: var(--win);
+}
+
+.status.lose {
+    color: var(--human);
+}
+
+.status.draw {
+    color: var(--muted);
+}
+
+/* ---- Board ---- */
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: clamp(6px, 1.6vw, 12px);
+    background: linear-gradient(180deg, var(--board), var(--board-edge));
+    padding: clamp(8px, 2vw, 16px);
+    border-radius: 22px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 2px 0 rgba(255, 255, 255, 0.15);
+    aspect-ratio: 7 / 6;
+}
+
+.cell {
+    position: relative;
+    background: var(--slot);
+    border-radius: 50%;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.board.locked .cell {
+    cursor: not-allowed;
+}
+
+.disc {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    transform: translateY(-650%);
+    animation: drop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.disc.human {
+    background: radial-gradient(circle at 35% 30%, #ff8080, var(--human));
+    box-shadow: 0 0 14px var(--human-glow), inset 0 -6px 10px rgba(0, 0, 0, 0.3);
+}
+
+.disc.ai {
+    background: radial-gradient(circle at 35% 30%, #fff0a3, var(--ai));
+    box-shadow: 0 0 14px var(--ai-glow), inset 0 -6px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cell.win .disc {
+    outline: 3px solid var(--win);
+    outline-offset: -3px;
+    animation: drop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, pulse 1s ease-in-out infinite;
+}
+
+/* Hover preview column highlight */
+.cell.preview::after {
+    content: "";
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+@keyframes drop {
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        outline-color: #86efac;
+        box-shadow: 0 0 22px var(--win);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .disc {
+        animation: none;
+        transform: none;
+    }
+    .cell.win .disc {
+        animation: pulse 1s ease-in-out infinite;
+    }
+}
+
+/* ---- Telemetry ---- */
+.telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+}
+
+.stat {
+    background: var(--bg-2);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 0.6rem 0.4rem;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-top: 0.15rem;
+}
+
+/* ---- Footer ---- */
+.footer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #0a0c1c;
+}
+
+.chip::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.chip.you {
+    background: var(--human);
+    color: #fff;
+}
+
+.chip.you::before {
+    background: #ffd5d5;
+}
+
+.chip.ai {
+    background: var(--ai);
+}
+
+.chip.ai::before {
+    background: #7c5e00;
+}
+
+.tip {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 0.78rem;
+}

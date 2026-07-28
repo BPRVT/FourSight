@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FourSight — Connect Four vs. Minimax AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔴</text></svg>">
+</head>
+<body>
+<main class="app">
+    <header class="masthead">
+        <h1 class="logo">Four<span>Sight</span></h1>
+        <p class="tagline">Connect Four against a minimax + alpha-beta engine that looks ahead.</p>
+    </header>
+
+    <section class="controls" aria-label="Game controls">
+        <div class="control">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+                <option value="EASY">Easy — depth 3</option>
+                <option value="MEDIUM" selected>Medium — depth 5</option>
+                <option value="HARD">Hard — depth 7</option>
+                <option value="INSANE">Insane — depth 9</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="first-move">You go</label>
+            <select id="first-move">
+                <option value="human" selected>First</option>
+                <option value="ai">Second</option>
+            </select>
+        </div>
+
+        <button id="new-game" class="btn">New game</button>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Your move — drop a disc.</p>
+
+    <div id="board" class="board" role="grid" aria-label="Connect Four board"></div>
+
+    <section class="telemetry" aria-label="AI search statistics">
+        <div class="stat"><span class="stat-value" id="stat-depth">—</span><span class="stat-label">Depth</span></div>
+        <div class="stat"><span class="stat-value" id="stat-nodes">—</span><span class="stat-label">Nodes</span></div>
+        <div class="stat"><span class="stat-value" id="stat-time">—</span><span class="stat-label">Think time</span></div>
+        <div class="stat"><span class="stat-value" id="stat-score">—</span><span class="stat-label">Eval</span></div>
+    </section>
+
+    <footer class="footer">
+        <span class="chip you">You</span>
+        <span class="chip ai">FourSight</span>
+        <span class="tip">Tip: the AI's <em>Eval</em> is positive when it thinks it's winning.</span>
+    </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
