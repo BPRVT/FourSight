@@ -9,10 +9,7 @@ renders the board and posts positions to an embedded Java HTTP server, which
 runs the search and returns the AI's move along with search telemetry (nodes
 explored, think time, evaluation).
 
-![FourSight demo](docs/demo-placeholder.svg)
-
-> Demo GIF placeholder. Record a short game, save it to `docs/demo.gif`, and
-> change the image line above to `![FourSight demo](docs/demo.gif)`.
+[FourSight demo]
 
 ---
 
